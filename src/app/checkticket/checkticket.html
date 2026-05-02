@@ -1,0 +1,68 @@
+<div class="topbar">
+  <div class="logo">STEP RAILWAY</div>
+</div>
+
+<div class="hero">
+  <h2>ბილეთის შემოწმება / დაბრუნება</h2>
+</div>
+
+<div class="content">
+
+  <div class="card">
+
+    <div class="section-title">შეიყვანეთ ბილეთის კოდი</div>
+
+    <div class="form-row">
+      <input
+        class="form-input"
+        type="text"
+        placeholder="Ticket ID"
+        [(ngModel)]="ticketId"
+      />
+
+      <button class="btn-primary" (click)="checkTicket()">
+        შემოწმება
+      </button>
+    </div>
+
+    <!-- RESULT -->
+    <div *ngIf="ticket" class="result-box">
+      <div class="result-row">
+        <span>სტატუსი:</span>
+        <span class="status" [ngClass]="ticket.status">
+          {{ ticket.status }}
+        </span>
+      </div>
+
+      <div class="result-row">
+        <span>მგზავრი:</span>
+        <span>{{ ticket.passengerName }}</span>
+      </div>
+
+      <div class="result-row">
+        <span>მარშრუტი:</span>
+        <span>{{ ticket.from }} → {{ ticket.to }}</span>
+      </div>
+
+      <div class="result-row">
+        <span>თარიღი:</span>
+        <span>{{ ticket.date }}</span>
+      </div>
+
+      <button
+        class="btn-danger"
+        (click)="cancelTicket()"
+        *ngIf="ticket.status !== 'CANCELLED'"
+      >
+        ბილეთის დაბრუნება
+      </button>
+    </div>
+
+
+    <div *ngIf="error" class="error-box">
+      {{ error }}
+    </div>
+
+  </div>
+
+</div>

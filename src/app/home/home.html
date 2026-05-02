@@ -1,0 +1,107 @@
+
+  
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-logo">STEP RAILWAY</div>
+  <button class="navbar-btn">ბილეთის შეძენა/დაბრუნება</button>
+  <div class="navbar">
+  <button routerLink="/register" class="navbar-btn">
+    რეგისტრაცია
+  </button>
+</div>
+ <div class="top-bar">
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>შეიძინეთ მატარებლის ბილეთები ონლაინ</h1>
+  <p>გისურვებთ მშვიდ და სასიამოვნო მგზავრობას</p>
+</section>
+
+<!-- SEARCH BOX -->
+<section class="search-section">
+  <div class="search-box">
+    <p class="search-label">დაჯავშნეთ მატარებლის ბილეთი</p>
+
+    <div class="search-row">
+
+      <!-- FROM -->
+      <select class="search-input" [(ngModel)]="fromStation">
+        <option value="">საიდან</option>
+        <option *ngFor="let s of stations" [value]="s.name">
+          {{ s.name }}
+        </option>
+      </select>
+
+      <!-- TO -->
+      <select class="search-input" [(ngModel)]="toStation">
+        <option value="">სად</option>
+        <option *ngFor="let s of stations" [value]="s.name">
+          {{ s.name }}
+        </option>
+      </select>
+
+      <!-- DATE -->
+      <div class="date-wrapper">
+        <input type="date" class="search-input" [(ngModel)]="date" />
+        <span class="date-icon">📅</span>
+      </div>
+
+                    <input
+                        type="number"
+                        id="passengerCount"
+                        min="1"
+                        max="4"
+                        placeholder="მგზავრების რაოდენობა"
+                    >
+      <!-- SEARCH BUTTON -->
+      <button class="search-btn" (click)="search()">
+        მატარებლის მოძებნა
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section class="content-section">
+  <div class="illustration-wrap">
+    <img
+      src="https://railway.stepprojects.ge/assets/img/train/trainticket.png"
+      alt="travel"
+      class="illustration-img"
+    />
+  </div>
+
+  <div class="info-wrap">
+    <h2>მატარებლის ბილეთები</h2>
+
+    <p class="info-desc">
+      რკინიგზის ბილეთების შესაძენად თქვენ დაგჭირდებათ თითოეული
+      მგზავრის პირადი ნომერი. გთხოვთ მოამზადოთ ეს ინფორმაცია წინასწარ.
+    </p>
+
+    <div class="features">
+
+      <div class="feature-item">
+        <span>✔ შეუზღუდავი შეთავაზებები</span>
+      </div>
+
+      <div class="feature-item">
+        <span>🔒 24X7 მხარდაჭერა</span>
+      </div>
+
+      <div class="feature-item">
+        <span>🛡 100% უსაფრთხო</span>
+      </div>
+
+      <div class="feature-item">
+        <span>💳 უსაფრთხო გადახდა</span>
+      </div>
+
+    </div>
+  </div>
+</section>

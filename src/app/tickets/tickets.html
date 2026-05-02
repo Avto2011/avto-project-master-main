@@ -1,0 +1,154 @@
+<div class="topbar">
+  <div class="logo">STEP RAILWAY</div>
+<button class="btn-primary" routerLink="/checkticket">
+  ბილეთის შემოწმება/დაბრუნება
+</button>
+</div>
+
+<div class="hero">
+  <h2>მგზავრების მონაცემები</h2>
+</div>
+
+<div class="content">
+  <div class="main-col">
+    <div class="card" *ngIf="loading">
+      <p>იტვირთება...</p>
+    </div>
+
+    <div class="card error" *ngIf="error">
+      <p>{{ error }}</p>
+    </div>
+
+    <div class="card" *ngIf="!loading && train">
+      <div class="section-title">შეიყვანეთ თქვენი მონაცემები</div>
+
+      <div class="train-row">
+        <div>
+          <div class="train-id">#{{ train.number }}</div>
+          <div class="train-name">{{ train.name }}</div>
+        </div>
+        <div>
+          <div class="train-time">{{ train.departure }}</div>
+          <div class="train-station">{{ train.from }}</div>
+        </div>
+        <div>
+          <div class="train-time">{{ train.arrive }}</div>
+          <div class="train-station">{{ train.to }}</div>
+          <!-- div class="train-price">{{ train.price.toFixed(2) }}₾</div> -->
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="section-title">საკონტაქტო ინფორმაცია</div>
+      <div class="form-row">
+        <input class="form-input" type="email" placeholder="იმეილი" [(ngModel)]="email" />
+        <input class="form-input" type="tel" placeholder="ტელეფონის ნომერი" [(ngModel)]="phone" />
+      </div>
+
+      <hr class="divider" />
+      <div class="form-row">
+        <select class="form-input" [(ngModel)]="selectedVagonId">
+          <option value="" disabled selected>ვაგონი</option>
+          <option *ngFor="let v of train.vagons" [value]="v.id">{{ v.name }}</option>
+        </select>
+      </div>
+      <div class="section-title">მგზავრების ინფორმაცია</div>
+
+      <div class="passenger-block" *ngFor="let p of passengers; let i = index">
+        <div class="passenger-title">მგზავრი {{ i + 1 }}</div>
+        <div class="passenger-row">
+          <span class="btn-seat">ადგილი: {{ p.seatId || 'არ არის არჩეული' }}</span>
+          <input class="form-input" placeholder="სახელი" [(ngModel)]="p.firstName" />
+          <input class="form-input" placeholder="გვარი" [(ngModel)]="p.lastName" />
+          <input class="form-input" placeholder="პირადი ნომერი" [(ngModel)]="p.idNumber" />
+          <button class="btn-choose" (click)="chooseSeat(i)">ადგილის არჩევა</button>
+        </div>
+      </div>
+
+      <div class="baggage-grid">
+        <div class="baggage-item">
+          <svg class="bag-icon" viewBox="0 0 32 32" fill="none">
+            <rect
+              x="8"
+              y="14"
+              width="16"
+              height="12"
+              rx="2"
+              fill="#B5D4F4"
+              stroke="#378ADD"
+              stroke-width="1"
+            />
+            <path d="M12 14v-3a4 4 0 018 0v3" stroke="#378ADD" stroke-width="1.5" fill="none" />
+          </svg>
+          <div>
+            <div class="bag-name">Personal Item</div>
+            <div class="bag-desc">Purse, small backpack, briefcase</div>
+            <div class="bag-status included">✓ Included</div>
+          </div>
+        </div>
+        <div class="baggage-item">
+          <svg class="bag-icon" viewBox="0 0 32 32" fill="none">
+            <rect
+              x="6"
+              y="12"
+              width="20"
+              height="14"
+              rx="2"
+              fill="#B5D4F4"
+              stroke="#378ADD"
+              stroke-width="1"
+            />
+            <path d="M11 12v-2a5 5 0 0110 0v2" stroke="#378ADD" stroke-width="1.5" fill="none" />
+            <rect x="9" y="18" width="14" height="2" rx="1" fill="#378ADD" />
+          </svg>
+          <div>
+            <div class="bag-name">Carry-on bag</div>
+            <div class="bag-desc">Fits in overhead bin or under the seat</div>
+            <div class="bag-status included">✓ Included</div>
+          </div>
+        </div>
+        <div class="baggage-item">
+          <svg class="bag-icon" viewBox="0 0 32 32" fill="none">
+            <rect
+              x="5"
+              y="10"
+              width="22"
+              height="16"
+              rx="2"
+              fill="#D3D1C7"
+              stroke="#888780"
+              stroke-width="1"
+            />
+            <path d="M12 10V7a4 4 0 018 0v3" stroke="#888780" stroke-width="1.5" fill="none" />
+            <rect x="8" y="17" width="16" height="1.5" rx="0.75" fill="#888780" />
+          </svg>
+          <div>
+            <div class="bag-name">Checked Bags</div>
+            <div class="bag-desc">Larges Bag Purse, small backpack</div>
+            <div class="bag-status not-included">✕ Not Included</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-col">
+    <div class="card invoice-card">
+      <div class="invoice-title">ინვოისი</div>
+      <div class="invoice-header">
+        <span>ადგილი</span>
+        <span>ფასი</span>
+      </div>
+      <div class="invoice-total">
+        <span>სულ:</span>
+        <span>{{ total.toFixed(2) }}₾</span>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="terms" [(ngModel)]="agreeToTerms" />
+        <label for="terms">წესებსა და ვალდებულებებს ვეთანხმები</label>
+      </div>
+      <button class="btn-register" (click)="register()">ბილეთის რეგისტრაცია</button>
+    </div>
+  </div>
+</div>
